@@ -19,6 +19,7 @@ import me.zavdav.zcore.economy.BankAccount
 import me.zavdav.zcore.listener.ActionListener
 import me.zavdav.zcore.listener.ActivityListener
 import me.zavdav.zcore.listener.JoinQuitListener
+import me.zavdav.zcore.listener.ProfileMigrationListener
 import me.zavdav.zcore.listener.StatisticsListener
 import me.zavdav.zcore.location.Warp
 import me.zavdav.zcore.player.OfflinePlayer
@@ -97,6 +98,7 @@ class ZCore : JavaPlugin() {
         server.pluginManager.registerEvents(ActivityListener(), this)
         server.pluginManager.registerEvents(JoinQuitListener(), this)
         server.pluginManager.registerEvents(StatisticsListener(), this)
+        server.pluginManager.registerEvents(ProfileMigrationListener(), this)
 
         server.logger.info("[ZCore] Registering statistics...")
         Statistic.registerDefaults()
