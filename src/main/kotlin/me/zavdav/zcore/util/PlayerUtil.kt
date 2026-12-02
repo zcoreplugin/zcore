@@ -29,6 +29,7 @@ internal fun OfflinePlayer.checkIgnoring(target: Player): Boolean =
     ignores(target.data) && !target.hasPermission("zcore.ignore.bypass")
 
 internal fun Player.checkMuted(): Boolean {
+    if (!ZCoreConfig.getBoolean("modules.punishments.enabled")) return false
     val mute = MuteList.getActiveMute(data)
     if (mute != null) {
         val duration = mute.expiration?.let { it - System.currentTimeMillis() }

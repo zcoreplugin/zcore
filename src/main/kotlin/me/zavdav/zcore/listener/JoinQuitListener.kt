@@ -33,6 +33,8 @@ internal class JoinQuitListener : Listener {
 
     @EventHandler(priority = EventPriority.LOWEST)
     fun onPlayerLogin(event: PlayerLoginEvent) {
+        if (!ZCoreConfig.getBoolean("modules.punishments.enabled")) return
+
         val address = event.address as Inet4Address
         val ban = IpBanList.getActiveBan(address) ?:
             ZCore.getOfflinePlayer(event.player.uniqueId)?.let { BanList.getActiveBan(it) }
@@ -71,15 +73,17 @@ internal class JoinQuitListener : Listener {
         player.lastJoin = now
         player.lastActivity = now
 
-        val ipAddress = event.player.address.address as Inet4Address
-        val entryExists = !IpAddresses.selectAll().where {
-            (IpAddresses.player eq player.id) and (IpAddresses.ipAddress eq ipAddress)
-        }.empty()
+        if (ZCoreConfig.getBoolean("modules.ip-logging.enabled")) {
+            val ipAddress = event.player.address.address as Inet4Address
+            val entryExists = !IpAddresses.selectAll().where {
+                (IpAddresses.player eq player.id) and (IpAddresses.ipAddress eq ipAddress)
+            }.empty()
 
-        if (!entryExists) {
-            IpAddresses.insert {
-                it[IpAddresses.player] = player.id
-                it[IpAddresses.ipAddress] = ipAddress
+            if (!entryExists) {
+                IpAddresses.insert {
+                    it[IpAddresses.player] = player.id
+                    it[IpAddresses.ipAddress] = ipAddress
+                }
             }
         }
 

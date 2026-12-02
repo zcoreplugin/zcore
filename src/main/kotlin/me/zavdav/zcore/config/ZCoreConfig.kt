@@ -29,6 +29,8 @@ object ZCoreConfig {
         put("command.tpahere.expire-after", 30, 1)
         put("command.disabled", ArrayList())
         put("command.overridden", ArrayList())
+        put("modules.ip-logging.enabled", true)
+        put("modules.punishments.enabled", true)
         put("text.command-prefix", "&7>>")
         put("text.currency", "$")
         put("text.chat-format", "{PLAYER}: {MESSAGE}")
