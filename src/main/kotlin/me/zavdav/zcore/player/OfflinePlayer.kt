@@ -268,15 +268,25 @@ class OfflinePlayer internal constructor(id: EntityID<UUID>) : UUIDEntity(id) {
     /**
      * Gets a power tool by its material and data.
      *
+     * For items that can take damage, the data value represents durability and
+     * is therefore ignored.
+     *
      * @param material the item material
      * @param data the item data
      * @return the power tool, or `null` if it does not exist
      */
-    fun getPowerTool(material: Material, data: Short): PowerTool? =
-        powerTools.firstOrNull { it.material == material && it.data == data }
+    fun getPowerTool(material: Material, data: Short): PowerTool? {
+        val normalized = normalizePowerToolData(material, data)
+        return powerTools.firstOrNull {
+            it.material == material && normalizePowerToolData(it.material, it.data) == normalized
+        }
+    }
 
     /**
      * Sets a new power tool.
+     *
+     * For items that can take damage, the data value represents durability and
+     * is therefore ignored.
      *
      * @param material the item material
      * @param data the item data
@@ -287,7 +297,7 @@ class OfflinePlayer internal constructor(id: EntityID<UUID>) : UUIDEntity(id) {
         PowerTool.new {
             this.player = this@OfflinePlayer
             this.material = material
-            this.data = data
+            this.data = normalizePowerToolData(material, data)
             this.command = command
         }
     }
@@ -295,14 +305,23 @@ class OfflinePlayer internal constructor(id: EntityID<UUID>) : UUIDEntity(id) {
     /**
      * Deletes a power tool.
      *
+     * For items that can take damage, the data value represents durability and
+     * is therefore ignored.
+     *
      * @param material the item material
      * @param data the item data
      * @return the power tool if it was deleted, `null` if it was not found
      */
     fun deletePowerTool(material: Material, data: Short): PowerTool? {
-        val powerTool = getPowerTool(material, data)
-        powerTool?.delete()
-        return powerTool
+        val normalized = normalizePowerToolData(material, data)
+        val matching = powerTools.filter {
+            it.material == material && normalizePowerToolData(it.material, it.data) == normalized
+        }
+        matching.forEach { it.delete() }
+        return matching.firstOrNull()
     }
+
+    private fun normalizePowerToolData(material: Material, data: Short): Short =
+        if (material.maxDurability > 0) 0 else data
 
 }
