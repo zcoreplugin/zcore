@@ -15,7 +15,7 @@ import org.bukkit.entity.Player
 
 internal val msgCommand = command(
     "msg",
-    arrayOf("m", "tell", "t", "whisper", "w"),
+    arrayOf("m", "tell", "whisper", "w"),
     "Sends a private message to a player",
     "zcore.msg"
 ) {
