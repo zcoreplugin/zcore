@@ -27,6 +27,7 @@ import org.bukkit.event.entity.EntityDamageEvent
 import org.bukkit.event.entity.EntityTargetEvent
 import org.bukkit.event.player.PlayerAnimationEvent
 import org.bukkit.event.player.PlayerChatEvent
+import org.bukkit.event.player.PlayerCommandPreprocessEvent
 import org.bukkit.event.player.PlayerDropItemEvent
 import org.bukkit.event.player.PlayerInteractEvent
 import org.bukkit.event.player.PlayerPickupItemEvent
@@ -47,6 +48,14 @@ internal class ActionListener : Listener {
         event.format = formatted(ZCoreConfig.getString("text.chat-format"),
             "player" to "%1\$s", "message" to "%2\$s")
         event.recipients.removeIf { it.data.checkIgnoring(player) }
+    }
+
+    @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
+    fun onPlayerCommandPreprocess(event: PlayerCommandPreprocessEvent) {
+        val message = event.message
+        if (!message.startsWith("/")) return
+        val expanded = event.player.data.expandAlias(message.substring(1)) ?: return
+        event.message = "/$expanded"
     }
 
     @EventHandler(priority = EventPriority.LOW)

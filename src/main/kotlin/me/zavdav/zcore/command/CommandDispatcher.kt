@@ -15,6 +15,7 @@ internal object CommandDispatcher : com.mojang.brigadier.CommandDispatcher<Comma
 
     private val commands = mutableListOf(
         afkCommand,
+        aliasesCommand,
         altsCommand,
         balanceCommand,
         baltopCommand,
@@ -24,6 +25,7 @@ internal object CommandDispatcher : com.mojang.brigadier.CommandDispatcher<Comma
         bankCommand,
         broadcastCommand,
         clearCommand,
+        delaliasCommand,
         delhomeCommand,
         delptCommand,
         delwarpCommand,
@@ -58,6 +60,7 @@ internal object CommandDispatcher : com.mojang.brigadier.CommandDispatcher<Comma
         renamehomeCommand,
         rulesCommand,
         seenCommand,
+        setaliasCommand,
         sethomeCommand,
         setptCommand,
         setspawnCommand,

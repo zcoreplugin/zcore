@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "me.zavdav"
-version = "0.24.6"
+version = "0.25.0"
 
 repositories {
     mavenCentral()

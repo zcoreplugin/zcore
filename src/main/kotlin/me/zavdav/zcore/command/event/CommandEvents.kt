@@ -3,6 +3,7 @@ package me.zavdav.zcore.command.event
 import me.zavdav.zcore.economy.BankAccount
 import me.zavdav.zcore.location.Home
 import me.zavdav.zcore.location.Warp
+import me.zavdav.zcore.player.Alias
 import me.zavdav.zcore.player.OfflinePlayer
 import me.zavdav.zcore.player.TeleportRequest
 import org.bukkit.Location
@@ -185,6 +186,24 @@ class PowerToolSetEvent(source: Player, val item: ItemStack, val command: String
 }
 
 class PowerToolDeleteEvent(source: Player, val item: ItemStack) : CancellableCommandEvent<Player>(source) {
+    companion object {
+        private val HANDLER_LIST: HandlerList = HandlerList()
+        @JvmStatic fun getHandlerList(): HandlerList = HANDLER_LIST
+    }
+
+    override fun getHandlers(): HandlerList = HANDLER_LIST
+}
+
+class AliasSetEvent(source: Player, val alias: String, val command: String) : CancellableCommandEvent<Player>(source) {
+    companion object {
+        private val HANDLER_LIST: HandlerList = HandlerList()
+        @JvmStatic fun getHandlerList(): HandlerList = HANDLER_LIST
+    }
+
+    override fun getHandlers(): HandlerList = HANDLER_LIST
+}
+
+class AliasDeleteEvent(source: CommandSender, val player: OfflinePlayer, val alias: Alias) : CancellableCommandEvent<CommandSender>(source) {
     companion object {
         private val HANDLER_LIST: HandlerList = HandlerList()
         @JvmStatic fun getHandlerList(): HandlerList = HANDLER_LIST

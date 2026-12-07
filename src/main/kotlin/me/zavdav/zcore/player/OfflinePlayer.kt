@@ -1,6 +1,7 @@
 package me.zavdav.zcore.player
 
 import me.zavdav.zcore.ZCore
+import me.zavdav.zcore.data.Aliases
 import me.zavdav.zcore.data.BankAccounts
 import me.zavdav.zcore.data.Homes
 import me.zavdav.zcore.data.Ignores
@@ -74,6 +75,13 @@ class OfflinePlayer internal constructor(id: EntityID<UUID>) : UUIDEntity(id) {
 
     /** This player's power tools. */
     val powerTools by PowerTool referrersOn PowerTools.player
+
+    /** This player's command aliases. */
+    val aliases by Alias referrersOn Aliases.player
+
+    /** This player's command aliases, ordered by creation time. */
+    val sortedAliases: List<Alias>
+        get() = aliases.sortedBy { it.timeCreated }
 
     /** Determines if this player is invincible. */
     var isInvincible: Boolean by OfflinePlayers.isInvincible
@@ -323,5 +331,61 @@ class OfflinePlayer internal constructor(id: EntityID<UUID>) : UUIDEntity(id) {
 
     private fun normalizePowerToolData(material: Material, data: Short): Short =
         if (material.maxDurability > 0) 0 else data
+
+    /**
+     * Sets a new command alias. If an alias with the same pattern already
+     * exists, its command is replaced instead.
+     *
+     * @param alias the alias pattern, without a leading slash
+     * @param command the command the alias expands to, without a leading slash
+     * @return the alias that was created or updated
+     */
+    fun setAlias(alias: String, command: String): Alias {
+        val key = aliasPatternKey(alias)
+        val normalized = tokenizeAlias(alias).joinToString(" ")
+        val existing = aliases.firstOrNull { aliasPatternKey(it.alias) == key }
+        if (existing != null) {
+            existing.alias = normalized
+            existing.command = command
+            return existing
+        }
+
+        return Alias.new {
+            this.player = this@OfflinePlayer
+            this.alias = normalized
+            this.command = command
+            this.timeCreated = System.currentTimeMillis()
+        }
+    }
+
+    /**
+     * Deletes a command alias by its 1-based [index] in [sortedAliases].
+     * Returns the alias that was deleted, or `null` if the index is out of range.
+     */
+    fun deleteAlias(index: Int): Alias? {
+        val alias = sortedAliases.getOrNull(index - 1)
+        alias?.delete()
+        return alias
+    }
+
+    /**
+     * Expands an input command using this player's aliases. If several aliases
+     * match, the one with the most tokens is used.
+     *
+     * @param input the input command, without a leading slash
+     * @return the expanded command, or `null` if no alias matches
+     */
+    fun expandAlias(input: String): String? {
+        var best: Alias? = null
+        var result: String? = null
+        for (alias in sortedAliases) {
+            val expanded = alias.expand(input) ?: continue
+            if (best == null || alias.specificity > best.specificity) {
+                best = alias
+                result = expanded
+            }
+        }
+        return result
+    }
 
 }

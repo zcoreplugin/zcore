@@ -18,6 +18,17 @@ permissions:
       zcore.afk: true
       zcore.afk.kick.exempt: true
 
+  zcore.aliases:
+    default: op
+
+  zcore.aliases.other:
+    default: op
+
+  zcore.aliases.*:
+    children:
+      zcore.aliases: true
+      zcore.aliases.other: true
+
   zcore.alts:
     default: op
 
@@ -79,6 +90,17 @@ permissions:
     children:
       zcore.clear: true
       zcore.clear.other: true
+
+  zcore.delalias:
+    default: op
+
+  zcore.delalias.other:
+    default: op
+
+  zcore.delalias.*:
+    children:
+      zcore.delalias: true
+      zcore.delalias.other: true
 
   zcore.delhome:
     default: op
@@ -324,6 +346,9 @@ permissions:
     default: op
 
   zcore.seen:
+    default: op
+
+  zcore.setalias:
     default: op
 
   zcore.sethome:

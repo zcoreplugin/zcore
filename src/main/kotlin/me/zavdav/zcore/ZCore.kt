@@ -2,6 +2,7 @@ package me.zavdav.zcore
 
 import me.zavdav.zcore.command.*
 import me.zavdav.zcore.config.ZCoreConfig
+import me.zavdav.zcore.data.Aliases
 import me.zavdav.zcore.data.BankAccounts
 import me.zavdav.zcore.data.BankMembers
 import me.zavdav.zcore.data.Bans
@@ -86,6 +87,7 @@ class ZCore : JavaPlugin() {
             Homes,
             Warps,
             PowerTools,
+            Aliases,
             Mails,
             Ignores
         )

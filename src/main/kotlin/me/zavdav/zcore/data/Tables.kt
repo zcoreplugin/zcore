@@ -110,6 +110,13 @@ internal object PowerTools : UUIDTable("power_tools") {
     init { uniqueIndex(player, material, data) }
 }
 
+internal object Aliases : UUIDTable("aliases") {
+    val player = reference("player", OfflinePlayers, CASCADE, CASCADE)
+    val alias = text("alias")
+    val command = text("command")
+    val timeCreated = long("time_created")
+}
+
 internal object Mails : UUIDTable("mails") {
     val sender = reference("sender", OfflinePlayers, CASCADE, CASCADE)
     val recipient = reference("recipient", OfflinePlayers, CASCADE, CASCADE)

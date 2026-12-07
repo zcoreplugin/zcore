@@ -58,6 +58,15 @@ internal inline fun <S> ArgumentBuilder<S, *>.stringArgument(
     action: RequiredArgumentBuilder<S, String>.() -> Unit
 ) = argument(name, StringArgument, action)
 
+internal object QuotedStringArgument : ArgumentType<String> {
+    override fun parse(reader: StringReader): String = reader.readString()
+}
+
+internal inline fun <S> ArgumentBuilder<S, *>.quotedStringArgument(
+    name: String,
+    action: RequiredArgumentBuilder<S, String>.() -> Unit
+) = argument(name, QuotedStringArgument, action)
+
 internal object TextArgument : ArgumentType<String> {
     override fun parse(reader: StringReader): String = reader.readRemaining()
 }

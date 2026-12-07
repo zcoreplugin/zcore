@@ -11,16 +11,16 @@ fun String.colored() = replace("&([0-9a-f])".toRegex(), "§$1")
 fun line(color: ChatColor): String =
     "$color-----------------------------------------------------"
 
+private val REPLACEMENT_PATTERN = Regex("\\{(\\d+)\\}")
+
 fun local(key: String, vararg replacements: Any): String {
-    var message = ResourceBundle.getBundle("lang").getString(key)
+    val message = ResourceBundle.getBundle("lang").getString(key)
         .replaceFirst("<prefix>", ZCoreConfig.getString("text.command-prefix") + "&f")
         .colored()
 
-    for (i in replacements.indices) {
-        message = message.replace("{$i}", replacements[i].toString())
+    return REPLACEMENT_PATTERN.replace(message) {
+        replacements.getOrNull(it.groupValues[1].toInt())?.toString() ?: it.value
     }
-
-    return message
 }
 
 fun formatted(message: String, vararg replacements: Pair<String, Any>): String {
