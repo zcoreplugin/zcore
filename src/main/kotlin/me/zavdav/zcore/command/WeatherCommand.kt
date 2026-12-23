@@ -2,7 +2,6 @@ package me.zavdav.zcore.command
 
 import com.mojang.brigadier.context.CommandContext
 import me.zavdav.zcore.util.local
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 
 internal val weatherCommand = command(
@@ -28,7 +27,7 @@ internal val weatherCommand = command(
 }
 
 private fun CommandContext<CommandSender>.doWeatherClear() {
-    val world = Bukkit.getWorlds()[0]
+    val world = senderWorld()
     if (world.hasStorm()) {
         world.isThundering = false
         world.weatherDuration = 1
@@ -37,7 +36,7 @@ private fun CommandContext<CommandSender>.doWeatherClear() {
 }
 
 private fun CommandContext<CommandSender>.doWeatherRain() {
-    val world = Bukkit.getWorlds()[0]
+    val world = senderWorld()
     if (!world.hasStorm()) {
         world.weatherDuration = 1
     }
@@ -46,7 +45,7 @@ private fun CommandContext<CommandSender>.doWeatherRain() {
 }
 
 private fun CommandContext<CommandSender>.doWeatherThunder() {
-    val world = Bukkit.getWorlds()[0]
+    val world = senderWorld()
     if (!world.hasStorm()) {
         world.weatherDuration = 1
     }

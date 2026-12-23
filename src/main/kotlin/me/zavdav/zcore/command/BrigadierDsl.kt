@@ -5,6 +5,8 @@ import com.mojang.brigadier.builder.ArgumentBuilder
 import com.mojang.brigadier.builder.LiteralArgumentBuilder
 import com.mojang.brigadier.builder.RequiredArgumentBuilder
 import com.mojang.brigadier.context.CommandContext
+import org.bukkit.Bukkit
+import org.bukkit.World
 import org.bukkit.command.CommandSender
 import org.bukkit.entity.Player
 import kotlin.reflect.KProperty
@@ -66,6 +68,9 @@ internal fun <S : CommandSender> CommandContext<S>.requirePlayer(): Player {
     if (source !is Player) throw TranslatableException("command.playerRequired")
     return source
 }
+
+internal fun <S : CommandSender> CommandContext<S>.senderWorld(): World =
+    (this.source as? Player)?.world ?: Bukkit.getWorlds()[0]
 
 internal inline operator fun <reified V> CommandContext<*>.getValue(
     thisRef: Any?,

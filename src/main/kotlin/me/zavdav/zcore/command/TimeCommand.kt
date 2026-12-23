@@ -2,7 +2,6 @@ package me.zavdav.zcore.command
 
 import com.mojang.brigadier.context.CommandContext
 import me.zavdav.zcore.util.local
-import org.bukkit.Bukkit
 import org.bukkit.command.CommandSender
 
 internal val timeCommand = command(
@@ -64,14 +63,14 @@ internal val timeCommand = command(
 }
 
 private fun CommandContext<CommandSender>.doTimeSet(ticks: Int) {
-    val world = Bukkit.getWorlds()[0]
+    val world = senderWorld()
     val finalTicks = ticks.coerceAtLeast(0) % 24000L
     world.time = finalTicks
     source.sendMessage(local("command.time.set", finalTicks))
 }
 
 private fun CommandContext<CommandSender>.doTimeAdd(ticks: Int) {
-    val world = Bukkit.getWorlds()[0]
+    val world = senderWorld()
     val finalTicks = ticks.coerceAtLeast(0) % 24000L
     world.time += finalTicks
     source.sendMessage(local("command.time.add", finalTicks))
