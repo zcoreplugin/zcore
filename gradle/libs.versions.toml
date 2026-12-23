@@ -1,7 +1,7 @@
 [versions]
 kotlin = "2.4.10"
 shadow = "9.6.1"
-poseidon = "2.0.0-SNAPSHOT"
+poseidon = "2.0.0-rc-5"
 exposed = "1.4.0"
 h2 = "2.4.240"
 jperms = "1.0.1"
